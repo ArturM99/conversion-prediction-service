@@ -89,7 +89,7 @@ class FeatureEngineering(BaseEstimator, TransformerMixin):
         resolution = (X["device_screen_resolution"].astype("string"))
         bad_resolution = resolution.isin(["0x0", "(not set)", "1x1", ""])
         resolution = resolution.mask(bad_resolution, pd.NA)
-        split_resolution = resolution.str.split("x", expand=True)
+        split_resolution = resolution.str.split("x", n=1, expand=True).reindex(columns=[0, 1])
         X["screen_width"] = pd.to_numeric(split_resolution[0], errors="coerce")
         X["screen_height"] = pd.to_numeric(split_resolution[1], errors="coerce")
         X["device_brand"] = (X["device_brand"].astype("string"))
