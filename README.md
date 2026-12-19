@@ -145,8 +145,8 @@ Swagger docs will be available at: `http://localhost:8000/docs`
 ```json
 {
   "session_id": "1234567890.1234567890",
-  "prediction": 1,
-  "probability": 0.7421
+  "prediction": 0,
+  "probability": 0.124
 }
 ```
 
